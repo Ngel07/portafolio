@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angela · portafolio retro</title>
+<meta name="claude:search" content="Prototipo de entrada a un portafolio de desarrolladora web con forma de ordenador retro. El visitante enciende la pantalla, escribe lo que quiere saber en una terminal con cursor parpadeante y llega a proyectos, tecnologías, experiencia o contacto. Tiene logros, puntos de experiencia, minijuego y efecto de monitor CRT con brillo verde azulado. Parecido a una aventura de texto o a una consola de videojuego de los 80.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e8ecea,#0c1110);--ink:light-dark(#1f2726,#e3e9e7);
+--case:light-dark(#fbfcfb,#d3d9d7);--case2:light-dark(#e2e7e5,#a7b1ae);
+--acc:#0F766E;--ph:#5eead4;--hi:#ccfbf1;--scr:#051311}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,light-dark(#fff,#16201e),var(--bg) 70%);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rig{width:min(1040px,100%);padding:16px}
+.case{background:linear-gradient(var(--case),var(--case2));border-radius:28px;padding:clamp(12px,3vw,32px) clamp(12px,3vw,32px) 16px;box-shadow:0 40px 60px -30px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -6px 0 rgba(0,0,0,.08)}
+.bezel{background:#1b2322;border-radius:20px;padding:clamp(8px,1.6vw,16px);box-shadow:inset 0 0 0 2px #0a0e0d,inset 0 8px 20px rgba(0,0,0,.7)}
+.screen{position:relative;height:min(66dvh,620px);min-height:380px;background:radial-gradient(ellipse at center,#0b2622 0%,var(--scr) 70%,#020807 100%);border-radius:18px/26px;overflow:hidden;color:var(--ph);font-family:VT323,ui-monospace,monospace;font-size:clamp(18px,2.3vw,23px);line-height:1.22;text-shadow:0 0 6px rgba(94,234,212,.55);cursor:text}
+.screen::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55));animation:flick 4s infinite}
+@keyframes flick{0%,100%{opacity:1}48%{opacity:.92}50%{opacity:1}74%{opacity:.96}}
+.term{position:absolute;inset:0;display:flex;flex-direction:column;visibility:hidden}
+.on .term{visibility:visible;animation:crt .7s ease-out}
+@keyframes crt{0%{transform:scale(.5,.004);filter:brightness(6)}45%{transform:scale(1,.004);filter:brightness(4)}100%{transform:none;filter:none}}
+.hud{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px dashed rgba(94,234,212,.35);font-size:.85em}
+.dots{display:flex;gap:5px}
+.dots i{width:12px;height:12px;border:1px solid var(--ph);opacity:.5}
+.dots i.f{background:var(--ph);opacity:1;box-shadow:0 0 8px var(--ph)}
+#out{flex:1;overflow-y:auto;padding:12px 18px 4px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;overflow-wrap:anywhere}
+.blk{margin:0 0 6px;white-space:pre-wrap}
+.echo{color:var(--hi);margin-top:10px}
+.pr{color:var(--hi)}
+.line{padding:4px 18px 14px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--hi)}
+.cur{background:var(--ph);color:var(--scr);text-shadow:none;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{background:transparent;color:inherit}}
+.ghost{opacity:.38}
+#q{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
+.c{background:none;border:0;padding:1px 0;font:inherit;color:var(--hi);text-shadow:inherit;text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
+.c:hover,.c:focus-visible{background:var(--ph);color:var(--scr);text-shadow:none;outline:0}
+a{color:var(--hi)}
+.card{border:1px solid rgba(94,234,212,.55);padding:10px 14px;margin:8px 0;box-shadow:inset 0 0 24px rgba(94,234,212,.08);white-space:normal}
+.card h3{margin:-10px -14px 10px;padding:2px 14px;background:var(--ph);color:var(--scr);font-weight:400;font-size:1em;text-shadow:none}
+.card p{margin:0 0 8px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:8px 0 0}
+dt{opacity:.65}dd{margin:0}
+.art{margin:0 0 8px;line-height:1.05;color:var(--hi)}
+.banner{line-height:1;font-size:.62em;color:var(--hi);text-shadow:0 0 10px var(--ph);margin:6px 0 10px}
+.pend{opacity:.6;border-bottom:1px dashed}
+.dim{opacity:.6}
+.row{display:flex;gap:8px;align-items:baseline}.row i{flex:1;border-bottom:1px dotted rgba(94,234,212,.5);min-width:20px}
+.carts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;white-space:normal;margin:8px 0}
+.cart{font:inherit;color:inherit;text-shadow:inherit;text-align:left;background:rgba(94,234,212,.05);border:1px solid rgba(94,234,212,.55);border-top:8px solid var(--acc);padding:8px 10px;cursor:pointer;min-height:44px}
+.cart:hover,.cart:focus-visible{background:rgba(94,234,212,.18);outline:0}
+.cart pre{margin:0 0 6px;line-height:1.05;color:var(--hi)}
+.cart b{display:block;font-weight:400;color:var(--hi)}
+.toast{position:absolute;top:48px;right:14px;z-index:4;max-width:min(320px,80%);background:var(--scr);border:2px solid var(--ph);padding:8px 12px;transform:translateX(calc(100% + 40px));transition:transform .35s}
+.toast.show{transform:none}
+.toast b{display:block;font-weight:400;color:var(--hi)}
+.pow{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;gap:8px;padding:20px;color:rgba(94,234,212,.75)}
+.on .pow{display:none}
+.blinkt{animation:blink2 1.1s steps(1) infinite}
+@keyframes blink2{50%{opacity:0}}
+.flash .screen{filter:invert(1) hue-rotate(180deg)}
+.base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.plate{display:flex;align-items:center;gap:10px;font:700 15px "JetBrains Mono",monospace;color:light-dark(#3b4644,#2a3331)}
+.led{width:11px;height:11px;border-radius:50%;background:#55625f;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.on .led,.lit .led{background:#2dd4bf;box-shadow:0 0 10px #2dd4bf}
+.vent{display:flex;gap:4px}.vent i{width:28px;height:4px;border-radius:2px;background:rgba(0,0,0,.14)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.key{min-height:44px;padding:0 16px;border-radius:9px;background:linear-gradient(#fff,#e4e9e7);border:1px solid #c0c9c6;box-shadow:0 4px 0 #aab5b2,0 6px 10px -4px rgba(0,0,0,.3);font:600 14px "JetBrains Mono",monospace;color:#1f2726;cursor:pointer}
+a.key{display:inline-flex;align-items:center;text-decoration:none}
+.key.dk{background:linear-gradient(#2a3432,#1c2322);color:#5eead4;border-color:#0b0f0e;box-shadow:0 4px 0 #0b0f0e,0 6px 10px -4px rgba(0,0,0,.3)}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 #aab5b2}
+.key:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.key.acc{background:linear-gradient(#14a094,var(--acc));color:#fff;border-color:#0b5c56;box-shadow:0 4px 0 #09504b,0 6px 10px -4px rgba(0,0,0,.3)}
+.note{margin:14px 4px 0;font-size:13px;opacity:.75;text-align:center}
+@media(max-width:600px){.vent{display:none}.hud{padding:6px 12px}#out{padding:10px 12px 4px}.line{padding:4px 12px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1 class="sr">Portafolio de Angela, desarrolladora web</h1>
+<main class="rig" id="rig">
+  <div class="case">
+    <div class="bezel">
+      <div class="screen" id="scr" aria-label="Terminal del portafolio">
+        <div class="pow" id="pow">
+          <pre class="banner" id="logoOff" aria-hidden="true"></pre>
+          <p class="blinkt">▶ PULSA CUALQUIER TECLA PARA ENCENDER</p>
+          <p>o toca la pantalla</p>
+        </div>
+        <div class="term">
+          <div class="hud" id="hud"></div>
+          <div id="out" role="log" aria-live="polite"></div>
+          <div class="line" id="vis"></div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+        <input id="q" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Escribe lo que quieres saber">
+      </div>
+    </div>
+    <div class="base">
+      <div class="plate"><span class="led"></span>ANGELA-80</div>
+      <div class="vent" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <nav class="keys" aria-label="Atajos">
+    <button class="key acc" data-c="proyectos">proyectos</button>
+    <button class="key" data-c="sobre mi">sobre mí</button>
+    <button class="key" data-c="tecnologias">tecnologías</button>
+    <button class="key" data-c="experiencia">experiencia</button>
+    <button class="key" data-c="contacto">contacto</button>
+    <button class="key" data-c="jugar">jugar</button>
+    <button class="key" data-c="sonido">sonido</button>
+    <a class="key dk" id="sw" href="index.html" title="Cambiar a la versión moderna">modo moderno ▸</a>
+  </nav>
+  <p class="note">Prototipo: los datos marcados como pendiente se rellenan con tu información real.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const scr=$('scr'),out=$('out'),vis=$('vis'),inp=$('q'),hud=$('hud'),toastEl=$('toast');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ+#. ]/g,' ').replace(/\s+/g,' ').trim();
+const S={on:false,found:[],xp:0,ach:[],hist:[],snd:false};
+
+/* ---------- banner ---------- */
+const G={A:[' ### ','#   #','#####','#   #','#   #'],N:['#   #','##  #','# # #','#  ##','#   #'],G:[' ####','#    ','#  ##','#   #',' ### '],E:['#####','#    ','#### ','#    ','#####'],L:['#    ','#    ','#    ','#    ','#####']};
+const banner=[0,1,2,3,4].map(r=>[...'ANGELA'].map(ch=>G[ch][r]).join('  ')).join('\n').replace(/#/g,'█');
+$('logoOff').textContent=banner;
+
+/* ---------- contenido ---------- */
+const c=(cmd,label)=>`<button class="c" data-c="${cmd}">${label||cmd}</button>`;
+const pend=t=>`<span class="pend">${t}: pendiente</span>`;
+const ZONES={sobre:'Sobre mí',proyectos:'Proyectos',gandia:'Apartamento Gandía',agrivall:'Agrivall',astrologia:'Mundo Astrología',gimnasio:'Gimnasio VB',tecnologias:'Tecnologías',experiencia:'Experiencia',contacto:'Contacto'};
+const P={
+ gandia:{t:'APARTAMENTO GANDÍA',s:'NestJS + React',art:'    /\\\n   /  \\\n  | [] |\n  |__[]|',
+  d:'Web de alquiler vacacional para un apartamento en Gandía, con reservas online y panel de administración para gestionar disponibilidad y reservas.',
+  tech:'NestJS · React · MySQL',rol:pend('Detalle de mi parte'),
+  links:'<a href="https://github.com/Ngel07/apartamento-gandia" target="_blank" rel="noopener">código en GitHub</a> · '+pend('demo'),next:'agrivall'},
+ agrivall:{t:'AGRIVALL',s:'examen de desarrollo',art:'  _\\|/_\n   \\|/\n    |\n ~~~~~~~',
+  d:'Proyecto de examen de desarrollo, publicado y funcionando en mi propio VPS de IONOS.',
+  tech:pend('Tecnologías'),rol:'Desarrollo y despliegue en servidor propio',links:pend('URL pública'),next:'astrologia'},
+ astrologia:{t:'MUNDO ASTROLOGÍA',s:'web por encargo',art:'  .  *   .\n *  ( )  *\n  .   *  .\n    \u2605',
+  d:'Web para el astrólogo José Verdú, renovada con su nueva marca: Mundo Astrología.',
+  tech:pend('Tecnologías'),rol:pend('Detalle de mi parte'),links:pend('URL nueva'),next:'gimnasio'},
+ gimnasio:{t:'GESTIÓN DE GIMNASIO',s:'escritorio · Visual Basic',art:'\n [#]=====[#]\n\n',
+  d:'Aplicación de escritorio en Visual Basic para la gestión de un gimnasio pequeño. De mis primeros proyectos: problemas reales de gestión, antes de las webs.',
+  tech:'Visual Basic · '+pend('base de datos'),rol:'Desarrollo completo',links:pend('capturas'),next:'gandia'}
+};
+const proj=id=>{const p=P[id];return `<div class="card"><h3>${p.t}</h3><pre class="art">${p.art}</pre><p>${p.d}</p><dl><dt>Tecnologías</dt><dd>${p.tech}</dd><dt>Mi parte</dt><dd>${p.rol}</dd><dt>Enlaces</dt><dd>${p.links}</dd></dl></div>Siguiente cartucho: ${c(p.next,ZONES[p.next])} · ${c('proyectos','volver al menú')}`};
+const TECH=[
+ {n:'React',k:['react'],p:['gandia'],g:'Frontend'},
+ {n:'NestJS (TypeScript)',k:['nest','nestjs','typescript','ts','node','nodejs'],p:['gandia'],g:'Backend'},
+ {n:'MySQL',k:['mysql','sql','base de datos','bases de datos'],p:['gandia'],g:'Datos'},
+ {n:'Visual Basic',k:['visual basic','vb','vbnet','vb.net'],p:['gimnasio'],g:'Escritorio'},
+ {n:'VPS Linux en IONOS',k:['vps','linux','servidor','servidores','despliegue','deploy','ionos','nginx'],p:['agrivall'],g:'Servidores'}
+];
+const techRow=t=>`<div class="row">${t.g}: ${t.n}<i></i>${t.p.map(id=>c(id,ZONES[id])).join(' ')}</div>`;
+const VIEW={
+ sobre:()=>`<div class="card"><h3>SOBRE MÍ</h3><p>Hola, soy Angela, desarrolladora web full stack.</p><p>Me gusta llevar un proyecto de principio a fin: he pasado de una app de escritorio en Visual Basic a webs con NestJS y React publicadas en mi propio servidor.</p><p>${pend('Biografía completa')}</p></div>Sigue por ${c('proyectos')} o ${c('experiencia')}.`,
+ proyectos:()=>`Elige un cartucho:<div class="carts">${Object.keys(P).map(id=>`<button class="cart" data-c="${id}"><pre aria-hidden="true">${P[id].art}</pre><b>${ZONES[id]}</b><span class="dim">${P[id].s}</span></button>`).join('')}</div>`,
+ tecnologias:()=>`<div class="card"><h3>TECNOLOGÍAS</h3>${TECH.map(techRow).join('')}</div>Prueba a preguntar: ${c('¿sabes react?')} o ${c('visual basic')}.`,
+ experiencia:()=>`<div class="card"><h3>EXPERIENCIA</h3>${[['gimnasio','App de escritorio en Visual Basic, los inicios'],['astrologia','Web por encargo para un cliente real'],['agrivall','Examen de desarrollo desplegado en VPS'],['gandia','Web de reservas con NestJS y React']].map(([id,t])=>`<div class="row">▸ ${c(id,ZONES[id])}<i></i><span class="dim">${t}</span></div>`).join('')}<p style="margin-top:10px">${pend('Fechas y formación')}</p></div>`,
+ contacto:()=>`<div class="card"><h3>CONTACTO</h3><dl><dt>GitHub</dt><dd><a href="https://github.com/Ngel07" target="_blank" rel="noopener">github.com/Ngel07</a></dd><dt>Correo</dt><dd>${pend('correo')}</dd><dt>LinkedIn</dt><dd>${pend('perfil')}</dd><dt>CV</dt><dd>${pend('PDF')}</dd></dl></div>`
+};
+Object.keys(P).forEach(id=>VIEW[id]=()=>proj(id));
+
+const HELP=()=>`<div class="card"><h3>AYUDA</h3><p>Escribe lo que quieras saber, con tus palabras. Entiendo cosas como ${c('¿qué proyectos tienes?')}, ${c('¿sabes react?')} o ${c('cómo te contacto')}.</p>${[['proyectos','los 4 cartuchos'],['sobre mi','quién soy'],['tecnologias','con qué trabajo'],['experiencia','mi recorrido'],['contacto','cómo encontrarme'],['logros','tu progreso'],['jugar','minijuego'],['sonido','ruido de máquina on/off'],['moderno','cambiar a la versión moderna'],['limpiar','borrar pantalla']].map(([k,d])=>`<div class="row">${c(k)}<i></i><span class="dim">${d}</span></div>`).join('')}<p class="dim" style="margin-top:8px">↑ ↓ historial · Tab autocompleta · Esc salta la animación</p></div>`;
+
+/* ---------- motor de intención ---------- */
+const INT=[
+ ['ayuda',['ayuda','help','comandos','menu','opciones','instrucciones','que puedo hacer']],
+ ['sobre',['sobre','sobre mi','quien','quien eres','bio','biografia','presentate','acerca','perfil','angela']],
+ ['proyectos',['proyectos','proyecto','trabajos','portfolio','portafolio','que has hecho','cartuchos','cartucho','webs']],
+ ['agrivall',['agrivall','agricola','examen']],
+ ['gandia',['gandia','apartamento','alquiler','reservas','vacacional','playa']],
+ ['astrologia',['astrologia','astrologo','mundo astrologia','verdu','horoscopo','estrellas']],
+ ['gimnasio',['gimnasio','gym','escritorio','socios']],
+ ['tecnologias',['tecnologias','tecnologia','stack','herramientas','lenguajes','habilidades','skills','conocimientos','sabes']],
+ ['experiencia',['experiencia','trayectoria','formacion','estudios','curriculum','trabajado','recorrido']],
+ ['contacto',['contacto','contactar','contacto','email','correo','linkedin','escribirte','contratar','contratarte','hablar','github','cv']],
+ ['logros',['logros','logro','progreso','mapa','puntos','xp','nivel']],
+ ['jugar',['jugar','juego','minijuego','game']],
+ ['sonido',['sonido','audio','ruido','silencio','mute']],
+ ['limpiar',['limpiar','clear','cls','borrar']],
+ ['sudo',['sudo','root','admin','hack','hackear']],
+ ['moderno',['moderno','modo moderno','minimal','minimalista']],
+ ['hola',['hola','buenas','hey','saludos','hello']],
+ ['salir',['salir','exit','adios','quit']],
+ ['cafe',['cafe','coffee']],
+ ['hora',['hora','fecha','dia']],
+ ['gracias',['gracias','thanks']]
+];
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+function match(q){
+ const n=norm(q),toks=n.split(' '),pad=` ${n} `;let best=null;
+ for(const [id,keys] of INT){let s=0,typo=false;
+  for(const k of keys){
+   if(k.includes(' ')){if(pad.includes(` ${k} `))s+=4;continue}
+   for(const t of toks){
+    if(t===k)s+=3;
+    else if(t.length>=4&&k.length>=4&&(k.startsWith(t)||t.startsWith(k)))s+=2;
+    else if(t.length>=4&&k.length>=4&&lev(t,k)<=(k.length>=7?2:1)){s+=1.5;typo=true}
+   }}
+  if(s&&(!best||s>best.s))best={id,s,typo};
+ }
+ return best;
+}
+const techHit=q=>{const n=norm(q),pad=` ${n} `;return TECH.find(t=>t.k.some(k=>pad.includes(` ${k} `)))};
+const closest=q=>{const n=norm(q);let b=null;for(const [,keys] of INT)for(const k of keys){const d=lev(n,k);if(!b||d<b.d)b={k,d}}return b&&b.d<=3?b.k:null};
+
+/* ---------- salida con efecto máquina de escribir ---------- */
+let queue=Promise.resolve(),pending=0,fast=false;
+const bottom=()=>{out.scrollTop=out.scrollHeight};
+function typeOut(el){return new Promise(res=>{
+ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push([n,n.data]);
+ ns.forEach(x=>x[0].data='');let i=0,k=0,f=0;
+ const step=()=>{
+  if(fast||reduce){ns.forEach(x=>x[0].data=x[1]);bottom();return res()}
+  let m=4;while(m-->0&&i<ns.length){const [nd,t]=ns[i];nd.data=t.slice(0,++k);if(k>=t.length){i++;k=0}}
+  if(++f%3===0)blip(1400+Math.random()*300,.012,.015);
+  bottom();if(i<ns.length)requestAnimationFrame(step);else res()};
+ step()})}
+function enq(fn){pending++;queue=queue.then(fn).then(()=>{if(--pending===0)fast=false;bottom()});return queue}
+const say=(html,cls='')=>enq(()=>{const d=document.createElement('div');d.className='blk '+cls;d.innerHTML=html;out.appendChild(d);return typeOut(d)});
+const wait=ms=>enq(()=>fast||reduce?0:new Promise(r=>setTimeout(r,ms)));
+const loadBar=name=>enq(()=>new Promise(res=>{const d=document.createElement('div');d.className='blk dim';out.appendChild(d);let i=0;
+ const tick=()=>{d.textContent=`> cargando ${name} [${'█'.repeat(i)}${'░'.repeat(12-i)}]`;bottom();if(i++>=12||fast||reduce){d.textContent=`> cargando ${name} [${'█'.repeat(12)}] OK`;return res()}blip(300+i*40,.02,.02);setTimeout(tick,35)};tick()}));
+
+/* ---------- sonido ---------- */
+let ac=null;
+function blip(f=880,d=.03,v=.03){if(!S.snd||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=v;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const chord=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>blip(f,.09,.04),i*90));
+
+/* ---------- HUD, logros, toast ---------- */
+const ACH={primero:'Primer paso: hiciste tu primera pregunta',typo:'Lectura de mentes: entendí lo que querías decir',arqueo:'Arqueología digital: encontraste la app de Visual Basic',secreto:'Curiosidad: diste con un comando secreto',ganador:'Buen ojo: ganaste el minijuego',mapa:'Mapa completo: visitaste todas las zonas'};
+const lvl=()=>Math.floor(S.xp/50)+1;
+function drawHud(){hud.innerHTML=`<span>ANGELA-OS</span><span class="dots" title="Zonas descubiertas">${Object.keys(ZONES).map(z=>`<i class="${S.found.includes(z)?'f':''}" title="${ZONES[z]}"></i>`).join('')}</span><span>NV ${lvl()} · ${S.xp} XP</span>`}
+let tt;function toast(t,s){toastEl.innerHTML=`<b>${t}</b>${s}`;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3200)}
+function ach(k){if(S.ach.includes(k))return;S.ach.push(k);S.xp+=25;chord();toast('★ LOGRO DESBLOQUEADO',ACH[k]);drawHud()}
+function visit(id){if(!ZONES[id])return;try{history.replaceState(null,'','#'+id)}catch(e){}$('sw').href='index.html#'+id;
+ if(S.found.includes(id))return;S.found.push(id);S.xp+=10;drawHud();
+ if(id==='gimnasio')ach('arqueo');if(Object.keys(ZONES).every(z=>S.found.includes(z)))ach('mapa')}
+const logros=()=>`<div class="card"><h3>PROGRESO · NIVEL ${lvl()} · ${S.xp} XP</h3>${Object.keys(ZONES).map(z=>`<div>${S.found.includes(z)?'[x]':'[ ]'} ${c(z==='sobre'?'sobre mi':z,ZONES[z])}</div>`).join('')}<p style="margin-top:10px">${Object.keys(ACH).map(k=>`<span>${S.ach.includes(k)?'★ '+ACH[k]:'☆ ???'}</span>`).join('<br>')}</p></div>`;
+
+/* ---------- minijuego ---------- */
+let game=null;
+function gameTurn(v){
+ if(/^(salir|exit|parar)$/.test(norm(v))){game=null;return say('Juego terminado. Vuelves a la terminal.')}
+ const n=parseInt(v,10);if(isNaN(n))return say('Escribe un número del 1 al 50, o «salir».');
+ game.t++;
+ if(n===game.n){game=null;ach('ganador');return say(`¡CORRECTO! Era el ${n}. +25 XP\nInsert coin para otra partida: ${c('jugar')}`)}
+ if(game.t>=6){const s=game.n;game=null;return say(`GAME OVER. Era el ${s}. ${c('jugar','¿Revancha?')}`)}
+ blip(n<game.n?300:600,.08,.04);return say(`${n<game.n?'Más alto ▲':'Más bajo ▼'}  (intentos: ${6-game.t})`)}
+
+/* ---------- comandos ---------- */
+function run(raw){
+ const v=raw.trim();if(!v)return;
+ enq(()=>{const d=document.createElement('div');d.className='blk echo';d.innerHTML=`<span class="pr">visitante@angela:~$</span> ${esc(v)}`;out.appendChild(d)});
+ if(game)return gameTurn(v);
+ const t=techHit(v),m=match(v);
+ const zoneExact=m&&['agrivall','gandia','astrologia','gimnasio'].includes(m.id)&&m.s>=3;
+ if(t&&!zoneExact){ach('primero');visit('tecnologias');
+  return say(`<div class="card"><h3>${t.n.toUpperCase()}</h3><p>Sí, lo he usado en: ${t.p.map(id=>c(id,ZONES[id])).join(', ')}.</p></div>Ver todo el ${c('tecnologias','stack')}.`)}
+ if(!m){const k=closest(v);blip(160,.15,.04);
+  return say(`Esa zona no está en el mapa.${k?` ¿Querías decir ${c(k)}?`:''} Escribe ${c('ayuda')} para ver qué hay.`)}
+ ach('primero');if(m.typo)ach('typo');
+ const id=m.id;
+ if(VIEW[id]){visit(id);loadBar(ZONES[id].toUpperCase());return say(VIEW[id]())}
+ switch(id){
+  case 'moderno':return enq(()=>{location.href='index.html'+location.hash});
+  case 'ayuda':return say(HELP());
+  case 'logros':return say(logros());
+  case 'limpiar':return enq(()=>{out.innerHTML=''});
+  case 'sonido':S.snd=!S.snd;if(S.snd&&!ac)try{ac=new AudioContext()}catch(e){}chord();return say(`Sonido ${S.snd?'ACTIVADO. Bip bup.':'desactivado.'}`);
+  case 'jugar':game={n:1+Math.floor(Math.random()*50),t:0};return say(`<div class="card"><h3>ADIVINA EL NÚMERO</h3><p>He pensado un número del 1 al 50. Tienes 6 intentos. Escribe tu apuesta.</p></div>`);
+  case 'sudo':ach('secreto');return say('Permiso denegado. Este incidente será reportado... a nadie. Aquí la única admin soy yo.');
+  case 'hola':return say(`¡Hola, visitante! Bienvenida, bienvenido. ¿Por dónde empiezo? ${c('proyectos')} o ${c('sobre mi')}.`);
+  case 'salir':ach('secreto');return say('No hay salida. Solo más proyectos. '+c('proyectos'));
+  case 'cafe':ach('secreto');return say('<pre class="art">   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----\'</pre>Recargando energía... OK. Así se escribe código.');
+  case 'hora':return say('Hora local: '+new Date().toLocaleString('es-ES',{dateStyle:'full',timeStyle:'short'}));
+  case 'gracias':return say('¡A ti por pasarte! Si te encaja mi perfil: '+c('contacto'));
+ }
+}
+
+/* ---------- línea de entrada ---------- */
+const SUG=['ayuda','proyectos','agrivall','apartamento gandia','mundo astrologia','gimnasio','sobre mi','tecnologias','experiencia','contacto','logros','moderno','jugar','sonido','limpiar'];
+const ghostOf=v=>{const n=v.toLowerCase();if(!n)return'';const s=SUG.find(x=>x.startsWith(n)&&x!==n);return s?s.slice(n.length):''};
+function draw(){const v=inp.value,p=inp.selectionStart??v.length,g=p===v.length?ghostOf(v):'';
+ vis.innerHTML=`<span class="pr">${game?'apuesta':'visitante@angela:~$'}</span> ${esc(v.slice(0,p))}<span class="cur">${esc(v[p]||' ')}</span>${esc(v.slice(p+1))}<span class="ghost">${esc(g)}</span>`}
+let hi=0;
+inp.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();const v=inp.value;inp.value='';if(pending)fast=true;if(v.trim()){S.hist.push(v);hi=S.hist.length;run(v)}draw();return}
+ if(e.key==='Escape'){fast=true;return}
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(S.hist.length,hi+(e.key==='ArrowUp'?-1:1)));inp.value=S.hist[hi]||'';requestAnimationFrame(()=>{inp.setSelectionRange(inp.value.length,inp.value.length);draw()});return}
+ if((e.key==='Tab'||(e.key==='ArrowRight'&&inp.selectionStart===inp.value.length))&&ghostOf(inp.value)){e.preventDefault();inp.value+=ghostOf(inp.value);draw();return}
+ if(e.key==='l'&&e.ctrlKey){e.preventDefault();out.innerHTML='';return}
+ if(e.key.length===1)blip(900+Math.random()*200,.015,.02);
+});
+['input','keyup','click','select'].forEach(x=>inp.addEventListener(x,draw));
+inp.addEventListener('focus',draw);
+scr.addEventListener('click',()=>{if(!S.on)power();inp.focus({preventScroll:true})});
+out.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){e.stopPropagation();run(b.dataset.c);inp.focus({preventScroll:true})}});
+document.querySelectorAll('.key[data-c]').forEach(b=>b.addEventListener('click',()=>{const was=S.on;if(!was)power();const cmd=b.dataset.c;if(cmd)run(cmd);inp.focus({preventScroll:true})}));
+
+/* konami */
+const KON=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
+addEventListener('keydown',e=>{
+ kp=e.key===KON[kp]?kp+1:(e.key===KON[0]?1:0);
+ if(kp===KON.length){kp=0;ach('secreto');document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),600);say('↑↑↓↓←→←→BA · Modo leyenda activado. +30 vidas (no sirven de nada).')}
+ if(!S.on&&!e.ctrlKey&&!e.metaKey&&e.key!=='Tab'){e.preventDefault();power();return}
+ if(S.on&&document.activeElement!==inp&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!(document.activeElement||{}).closest?.('button'))inp.focus({preventScroll:true});
+});
+
+/* ---------- encendido ---------- */
+function power(restored){
+ if(S.on&&!restored)return;S.on=true;document.body.classList.add('lit');scr.classList.add('on');
+ if(!ac&&S.snd)try{ac=new AudioContext()}catch(e){}
+ drawHud();draw();inp.focus({preventScroll:true});
+ if(restored){say(`Sesión restaurada. Escribe ${c('ayuda')} si te pierdes.`);return}
+ [['ANGELA-OS BIOS v1.0 · (c) 2026',120],['Comprobando memoria ............ 640K OK',160],['Detectando proyectos ........... 4 encontrados',160],['Cargando café .................. OK',160],['Montando /portafolio ........... OK',220]].forEach(([t,ms])=>{say(t,'dim');wait(ms)});
+ say(`<pre class="banner">${banner}</pre>`);
+ say(`Desarrolladora web full stack. Bienvenida, bienvenido.\n\nEscribe lo que quieras saber y pulsa Enter. Por ejemplo:\n  ${c('proyectos')}   ${c('¿qué tecnologías usas?')}   ${c('ayuda')}\n\nHay 9 zonas que descubrir y algunos logros escondidos.`);
+ const h=location.hash.slice(1);if(ZONES[h])enq(()=>{run(h==='sobre'?'sobre mi':h)});
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&typeof d==='object'){Object.assign(S,d);if(S.on)power(true)}hi=S.hist.length};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>

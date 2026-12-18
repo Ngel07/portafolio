@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angela · portafolio</title>
+<meta name="claude:search" content="Prototipo moderno de la entrada de un portafolio de desarrolladora web. Un gran campo con cursor parpadeante invita a escribir lo que quieres saber y lleva a proyectos, tecnologías, experiencia o contacto, sobre un fondo de puntos verde azulado que reacciona al ratón y a cada tecla. Parecido a una paleta de comandos o a un buscador a pantalla completa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fafbfa,#111615);--ink:light-dark(#1c2322,#e8eeec);--mute:light-dark(#5b6664,#9aa7a4);--line:light-dark(#e1e6e4,#26302e);--card:light-dark(#fff,#171e1d);--acc:light-dark(#0F766E,#2dd4bf);--accbg:light-dark(#e6f4f2,#123330);--deep:#0F766E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(16px,4vw,48px)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;background:none;border:0;color:inherit;cursor:pointer;padding:8px 0;font-family:inherit}
+.logo span{color:var(--acc)}
+.hr{display:flex;align-items:center;gap:14px}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:#0b1f1d;color:#5eead4;font:500 14px "JetBrains Mono",monospace;text-decoration:none;box-shadow:inset 0 0 0 1px #0F766E,0 0 14px -4px #2dd4bf}
+.sw:hover,.sw:focus-visible{background:#0F766E;color:#fff;outline:0}
+.sw i{width:8px;height:8px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 8px #2dd4bf;animation:bl 1.4s steps(1) infinite}
+@media(max-width:560px){.prog .bar,.prog #pt{display:none}}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.prog .bar{width:90px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+main{width:min(1100px,100%);margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+#ask{padding-top:clamp(40px,16vh,170px);transition:padding .6s cubic-bezier(.2,.8,.2,1)}
+.ans #ask{padding-top:8px}
+.kick{margin:0 0 14px;color:var(--mute);font-size:16px}
+.field{position:relative;display:block;cursor:text;font-size:clamp(34px,7vw,84px);font-weight:700;letter-spacing:-.035em;line-height:1.05;min-height:1.1em;padding-bottom:14px;border-bottom:3px solid var(--ink);transition:font-size .6s cubic-bezier(.2,.8,.2,1)}
+.ans .field{font-size:clamp(24px,3.4vw,36px);border-bottom-width:2px}
+.field:focus-within{border-color:var(--acc)}
+#vis{white-space:pre-wrap;overflow-wrap:anywhere}
+.ph{color:var(--mute);opacity:.55}
+.cur{display:inline-block;width:.09em;min-width:3px;height:.95em;margin:0 .02em;vertical-align:-.1em;background:var(--acc);animation:bl 1.05s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.ghost{color:var(--mute);opacity:.45}
+#q{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
+#hint{min-height:28px;margin-top:12px;font-size:15px;color:var(--mute);display:flex;gap:10px;align-items:center}
+#hint b{color:var(--acc);font-weight:600}
+kbd{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ans .chips{display:none}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:border-color .2s,transform .2s}
+.chip:hover,.chip:focus-visible{border-color:var(--acc);color:var(--acc);outline:0;transform:translateY(-2px)}
+#res{padding:40px 0 60px}
+#res>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+#res>*:nth-child(2){animation-delay:.08s}#res>*:nth-child(3){animation-delay:.16s}#res>*:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px}
+.lead{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:46ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pc{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0;overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pc:hover,.pc:focus-visible{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 20px 40px -24px rgba(15,118,110,.55);outline:0}
+.pc svg{display:block;width:100%;height:auto;background:var(--accbg)}
+.pc div{padding:16px 18px 18px}
+.pc b{display:block;font-size:19px;letter-spacing:-.01em}
+.pc span{color:var(--mute);font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.hero{border-radius:24px;overflow:hidden;background:var(--accbg);margin-bottom:24px}
+.hero svg{display:block;width:100%;height:auto}
+dl{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 20px}
+dl div{padding:14px 0;border-bottom:1px solid var(--line)}dl div:last-child{border:0}
+dt{font-size:14px;color:var(--mute)}dd{margin:2px 0 0;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font:500 13px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;background:var(--accbg);color:var(--acc)}
+.pend{color:var(--mute);font-weight:400;font-style:italic}
+a,.lnk{color:var(--acc);font-weight:600;text-underline-offset:3px}
+.lnk{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.trow b{font-size:20px;letter-spacing:-.01em}.trow small{display:block;color:var(--mute);font-size:14px}
+.tl{position:relative;padding-left:28px;border-left:2px solid var(--line);margin-left:8px}
+.tl div{position:relative;padding:0 0 26px}
+.tl div::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl b{display:block;font-size:20px}
+.big a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.big a:hover{color:var(--acc)}
+.big .p{display:flex;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.02em;color:var(--mute)}
+.big small{font-size:15px;font-weight:400;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:5;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s;max-width:calc(100% - 32px);visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+footer{padding:24px clamp(16px,4vw,48px) 32px;color:var(--mute);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <button class="logo" id="home">Angela<span>.</span></button>
+  <div class="hr"><div class="prog" title="Zonas exploradas"><span id="pt">0 de 9 explorado</span><span class="bar"><i id="pb"></i></span></div><a class="sw" id="sw" href="retro.html" title="Cambiar a la versión terminal retro"><i></i>modo retro</a></div>
+</header>
+<main>
+  <section id="ask">
+    <p class="kick">Portafolio de Angela · desarrolladora web full stack</p>
+    <label class="field" for="q" id="fld"><span id="vis"></span><input id="q" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Escribe lo que quieres saber"></label>
+    <div id="hint" aria-live="polite"></div>
+    <div class="chips">
+      <button class="chip" data-c="proyectos">Ver proyectos</button>
+      <button class="chip" data-c="sobre mi">¿Quién eres?</button>
+      <button class="chip" data-c="¿sabes react?">¿Sabes React?</button>
+      <button class="chip" data-c="experiencia">Tu recorrido</button>
+      <button class="chip" data-c="contacto">Contactar</button>
+    </div>
+  </section>
+  <section id="res" aria-live="polite"></section>
+</main>
+<footer>Prototipo: los datos en cursiva se rellenan con tu información real.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const inp=$('q'),vis=$('vis'),hint=$('hint'),res=$('res'),toastEl=$('toast');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9+#. ]/g,' ').replace(/\s+/g,' ').trim();
+const S={found:[],hist:[]};
+
+/* ---------- contenido ---------- */
+const ZONES={sobre:'Sobre mí',proyectos:'Proyectos',gandia:'Apartamento Gandía',agrivall:'Agrivall',astrologia:'Mundo Astrología',gimnasio:'Gestión de gimnasio',tecnologias:'Tecnologías',experiencia:'Experiencia',contacto:'Contacto'};
+const go=(cmd,label,cls='lnk')=>`<button class="${cls}" data-c="${cmd}">${label}</button>`;
+const pend=t=>`<span class="pend">${t} pendiente</span>`;
+/* ilustraciones: formas planas en el verde azulado */
+const ART={
+ gandia:`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#0F766E"/><circle cx="310" cy="60" r="34" fill="#ccfbf1"/><path d="M0 170q50-16 100 0t100 0 100 0 100 0v50H0z" fill="#14b8a6"/><path d="M0 188q50-14 100 0t100 0 100 0 100 0v32H0z" fill="#5eead4"/><path d="M120 170V96l60-40 60 40v74z" fill="#fafbfa"/><rect x="150" y="110" width="26" height="26" fill="#0F766E"/><rect x="190" y="110" width="26" height="26" fill="#0F766E"/><rect x="170" y="144" width="22" height="26" fill="#134e4a"/></svg>`,
+ agrivall:`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#134e4a"/><circle cx="80" cy="56" r="26" fill="#ccfbf1"/>${[0,1,2,3,4,5].map(i=>`<path d="M${-40+i*90} 220 L${60+i*90} 120 L${120+i*90} 120 L${40+i*90} 220z" fill="${i%2?'#0F766E':'#14b8a6'}"/>`).join('')}<path d="M0 120h400" stroke="#5eead4" stroke-width="3"/><path d="M300 120V70m0 18l-16-12m16 22l16-12" stroke="#ccfbf1" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+ astrologia:`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#0b2b28"/>${[[40,40],[120,30],[350,50],[300,170],[60,180],[230,30],[370,120],[20,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#ccfbf1"/>`).join('')}<circle cx="200" cy="110" r="62" fill="none" stroke="#14b8a6" stroke-width="2"/><circle cx="200" cy="110" r="40" fill="#5eead4"/><circle cx="216" cy="100" r="36" fill="#0b2b28"/><path d="M290 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ccfbf1"/></svg>`,
+ gimnasio:`<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#ccfbf1"/><rect x="60" y="40" width="280" height="150" rx="10" fill="#fafbfa" stroke="#0F766E" stroke-width="4"/><rect x="60" y="40" width="280" height="24" rx="10" fill="#0F766E"/><rect x="110" y="104" width="180" height="12" rx="6" fill="#134e4a"/><rect x="96" y="86" width="22" height="48" rx="5" fill="#14b8a6"/><rect x="282" y="86" width="22" height="48" rx="5" fill="#14b8a6"/><rect x="80" y="94" width="14" height="32" rx="4" fill="#0F766E"/><rect x="306" y="94" width="14" height="32" rx="4" fill="#0F766E"/></svg>`
+};
+const P={
+ gandia:{s:'Web de reservas · NestJS + React',d:'Web de alquiler vacacional para un apartamento en Gandía, con reservas online y un panel de administración para gestionar disponibilidad y reservas.',tech:['NestJS','React','MySQL'],rol:pend('Detalle de mi parte'),links:'<a href="https://github.com/Ngel07/apartamento-gandia" target="_blank" rel="noopener">Código en GitHub</a> · '+pend('Demo'),next:'agrivall'},
+ agrivall:{s:'Examen de desarrollo · VPS propio',d:'Proyecto de examen de desarrollo, publicado y funcionando en mi propio servidor VPS de IONOS.',tech:[],rol:'Desarrollo y despliegue en servidor propio',links:pend('URL pública'),next:'astrologia'},
+ astrologia:{s:'Web por encargo · cliente real',d:'Web para el astrólogo José Verdú, renovada con su nueva marca: Mundo Astrología.',tech:[],rol:pend('Detalle de mi parte'),links:pend('URL nueva'),next:'gimnasio'},
+ gimnasio:{s:'App de escritorio · Visual Basic',d:'Aplicación de escritorio en Visual Basic para la gestión de un gimnasio pequeño. Uno de mis primeros proyectos: problemas reales de gestión, antes de las webs.',tech:['Visual Basic'],rol:'Desarrollo completo',links:pend('Capturas'),next:'gandia'}
+};
+const TECH=[
+ {n:'React',g:'Frontend',k:['react'],p:['gandia']},
+ {n:'NestJS',g:'Backend · TypeScript',k:['nest','nestjs','typescript','ts','node','nodejs'],p:['gandia']},
+ {n:'MySQL',g:'Bases de datos',k:['mysql','sql','base de datos','bases de datos'],p:['gandia']},
+ {n:'Visual Basic',g:'Escritorio',k:['visual basic','vb','vbnet'],p:['gimnasio']},
+ {n:'VPS Linux en IONOS',g:'Servidores y despliegue',k:['vps','linux','servidor','servidores','despliegue','deploy','ionos','nginx'],p:['agrivall']}
+];
+const VIEW={
+ sobre:()=>`<h2>Hola, soy Angela.</h2><p class="lead">Desarrolladora web full stack. Me gusta llevar un proyecto de principio a fin: he pasado de una app de escritorio en Visual Basic a webs con NestJS y React publicadas en mi propio servidor.</p><p>${pend('Biografía completa')}</p><div class="btns">${go('proyectos','Ver proyectos','btn pri')}${go('experiencia','Mi recorrido','btn')}</div>`,
+ proyectos:()=>`<h2>Cuatro proyectos, cuatro mundos.</h2><div class="grid">${Object.keys(P).map(id=>`<button class="pc" data-c="${id}">${ART[id]}<div><b>${ZONES[id]}</b><span>${P[id].s}</span></div></button>`).join('')}</div>`,
+ tecnologias:()=>`<h2>Con qué trabajo.</h2><div>${TECH.map(t=>`<div class="trow"><div><b>${t.n}</b><small>${t.g}</small></div><div>Usado en ${t.p.map(id=>go(id,ZONES[id])).join(', ')}</div></div>`).join('')}</div><p style="margin-top:20px;color:var(--mute)">Prueba a escribir «¿sabes React?» o «visual basic».</p>`,
+ experiencia:()=>`<h2>Mi recorrido.</h2><div class="tl">${[['gimnasio','Los inicios: app de escritorio en Visual Basic'],['astrologia','Web por encargo para un cliente real'],['agrivall','Examen de desarrollo desplegado en VPS'],['gandia','Web de reservas con NestJS y React']].map(([id,t])=>`<div><b>${go(id,ZONES[id])}</b><span style="color:var(--mute)">${t}</span></div>`).join('')}</div><p>${pend('Fechas y formación')}</p>`,
+ contacto:()=>`<h2>Hablemos.</h2><div class="big"><a href="https://github.com/Ngel07" target="_blank" rel="noopener">GitHub <small>github.com/Ngel07 ↗</small></a><div class="p">Correo <small>pendiente</small></div><div class="p">LinkedIn <small>pendiente</small></div><div class="p">CV en PDF <small>pendiente</small></div></div>`
+};
+Object.keys(P).forEach(id=>VIEW[id]=()=>{const p=P[id];return `<div class="split"><div><div class="hero">${ART[id]}</div><h2>${ZONES[id]}</h2><p class="lead">${p.d}</p></div><div><dl><div><dt>Tipo</dt><dd>${p.s}</dd></div><div><dt>Tecnologías</dt><dd>${p.tech.length?`<span class="tags">${p.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</span>`:pend('Tecnologías')}</dd></div><div><dt>Mi parte</dt><dd>${p.rol}</dd></div><div><dt>Enlaces</dt><dd>${p.links}</dd></div></dl><div class="btns">${go(p.next,'Siguiente: '+ZONES[p.next]+' →','btn pri')}${go('proyectos','Todos','btn')}</div></div></div>`});
+const HELP=()=>`<h2>Pregunta como hablarías.</h2><p class="lead">Entiendo frases normales y perdono las faltas. Algunas ideas:</p><div class="btns">${['¿qué proyectos tienes?','¿quién eres?','¿sabes react?','tu experiencia','cómo te contacto','agrivall'].map(q=>go(q,q,'btn')).join('')}</div>`;
+
+/* ---------- motor de intención (mismo que la versión retro) ---------- */
+const INT=[
+ ['ayuda',['ayuda','help','comandos','menu','opciones','que puedo hacer']],
+ ['sobre',['sobre','sobre mi','quien','quien eres','bio','biografia','presentate','acerca','perfil','angela']],
+ ['proyectos',['proyectos','proyecto','trabajos','portfolio','portafolio','que has hecho','webs']],
+ ['agrivall',['agrivall','agricola','examen']],
+ ['gandia',['gandia','apartamento','alquiler','reservas','vacacional','playa']],
+ ['astrologia',['astrologia','astrologo','mundo astrologia','verdu','horoscopo','estrellas']],
+ ['gimnasio',['gimnasio','gym','escritorio','socios']],
+ ['tecnologias',['tecnologias','tecnologia','stack','herramientas','lenguajes','habilidades','skills','conocimientos','sabes']],
+ ['experiencia',['experiencia','trayectoria','formacion','estudios','curriculum','trabajado','recorrido']],
+ ['contacto',['contacto','contactar','email','correo','linkedin','escribirte','contratar','contratarte','hablar','github','cv']],
+ ['retro',['retro','terminal','modo retro','consola','arcade','videojuego']],
+ ['hola',['hola','buenas','hey','saludos','hello']],
+ ['gracias',['gracias','thanks']]
+];
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+function match(q){const n=norm(q),toks=n.split(' '),pad=` ${n} `;let best=null;
+ for(const [id,keys] of INT){let s=0;
+  for(const k of keys){if(k.includes(' ')){if(pad.includes(` ${k} `))s+=4;continue}
+   for(const t of toks){if(t===k)s+=3;else if(t.length>=4&&k.length>=4&&(k.startsWith(t)||t.startsWith(k)))s+=2;else if(t.length>=4&&k.length>=4&&lev(t,k)<=(k.length>=7?2:1))s+=1.5}}
+  if(s&&(!best||s>best.s))best={id,s}}
+ return best}
+const techHit=q=>{const pad=` ${norm(q)} `;return TECH.find(t=>t.k.some(k=>pad.includes(` ${k} `)))};
+const closest=q=>{const n=norm(q);let b=null;for(const [,keys] of INT)for(const k of keys){const d=lev(n,k);if(!b||d<b.d)b={k,d}}return b&&b.d<=3?b.k:null};
+function resolve(v){const t=techHit(v),m=match(v);
+ const zone=m&&['agrivall','gandia','astrologia','gimnasio'].includes(m.id)&&m.s>=3;
+ if(t&&!zone)return{tech:t,label:t.n};
+ if(m)return{id:m.id,label:ZONES[m.id]||({ayuda:'Ayuda',hola:'Saludo',gracias:'De nada'})[m.id]};
+ return null}
+
+/* ---------- progreso ---------- */
+function drawProg(){const n=S.found.length,t=Object.keys(ZONES).length;$('pt').textContent=`${n} de ${t} explorado`;$('pb').style.width=(n/t*100)+'%'}
+let tt;function toast(s){toastEl.textContent=s;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3000)}
+function visit(id){if(!ZONES[id])return;try{history.replaceState(null,'','#'+id)}catch(e){}$('sw').href='retro.html#'+id;
+ if(S.found.includes(id))return;S.found.push(id);drawProg();
+ if(S.found.length===Object.keys(ZONES).length)toast('Lo has visto todo. Gracias por explorar.')}
+
+/* ---------- mostrar resultado ---------- */
+function show(html){document.body.classList.add('ans');res.innerHTML=html;burst(1.4);
+ if(!reduce)scrollTo({top:0,behavior:'smooth'})}
+function run(raw){const v=raw.trim();if(!v)return;S.hist.push(v);hi=S.hist.length;
+ const r=resolve(v);inp.value='';draw();
+ if(!r){const k=closest(v);return show(`<h2>No lo encuentro.</h2><p class="lead">«${esc(v)}» no está en el mapa.${k?` ¿Querías decir ${go(k,k)}?`:''}</p>${HELP().replace(/<h2>.*?<\/h2>/,'')}`)}
+ if(r.tech){visit('tecnologias');return show(`<h2>Sí, ${r.tech.n}.</h2><p class="lead">Lo he usado en ${r.tech.p.map(id=>go(id,ZONES[id])).join(', ')}.</p><div class="btns">${go('tecnologias','Ver todo mi stack','btn pri')}</div>`)}
+ if(VIEW[r.id]){visit(r.id);return show(VIEW[r.id]())}
+ if(r.id==='retro'){location.href='retro.html'+location.hash;return}
+ if(r.id==='ayuda')return show(HELP());
+ if(r.id==='hola')return show(`<h2>¡Hola!</h2><p class="lead">Gracias por pasarte. ¿Empezamos por ${go('proyectos','los proyectos')} o por ${go('sobre mi','quién soy')}?</p>`);
+ if(r.id==='gracias')return show(`<h2>A ti.</h2><p class="lead">Si te encaja mi perfil, ${go('contacto','hablemos')}.</p>`);
+}
+function goHome(){document.body.classList.remove('ans');res.innerHTML='';try{history.replaceState(null,'',location.pathname)}catch(e){}inp.focus({preventScroll:true})}
+
+/* ---------- campo con cursor propio ---------- */
+const PH=['tus proyectos','¿sabes React?','¿quién eres?','cómo te contacto','Agrivall','tu experiencia'];
+let phI=0,phT='',phDir=1,phWait=0;
+const SUG=['proyectos','retro','agrivall','apartamento gandia','mundo astrologia','gimnasio','sobre mi','tecnologias','experiencia','contacto','ayuda'];
+const ghostOf=v=>{const n=v.toLowerCase();if(!n)return'';const s=SUG.find(x=>x.startsWith(n)&&x!==n);return s?s.slice(n.length):''};
+function draw(){const v=inp.value,p=inp.selectionStart??v.length;
+ if(!v){vis.innerHTML=`<span class="cur"></span><span class="ph">${esc(phT)}</span>`;hint.innerHTML=document.body.classList.contains('ans')?`<span>Haz otra pregunta · <kbd>Esc</kbd> vuelve al inicio</span>`:'<span>Escribe lo que quieres saber</span>';return}
+ const g=p===v.length?ghostOf(v):'';
+ vis.innerHTML=`${esc(v.slice(0,p))}<span class="cur"></span>${esc(v.slice(p))}<span class="ghost">${esc(g)}</span>`;
+ const r=resolve(v);
+ hint.innerHTML=r?`<kbd>Enter</kbd><span>te lleva a <b>${esc(r.label)}</b></span>${g?'<kbd>Tab</kbd><span>completa</span>':''}`:'<span>Sigue escribiendo…</span>'}
+setInterval(()=>{if(inp.value)return;const t=PH[phI];
+ if(phWait>0){phWait--;return}
+ if(phDir>0){phT=t.slice(0,phT.length+1);if(phT===t){phDir=-1;phWait=22}}
+ else{phT=phT.slice(0,-1);if(!phT){phDir=1;phI=(phI+1)%PH.length;phWait=4}}
+ if(reduce){phT=PH[0]}draw()},70);
+let hi=0;
+inp.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();run(inp.value);return}
+ if(e.key==='Escape'){goHome();return}
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(S.hist.length,hi+(e.key==='ArrowUp'?-1:1)));inp.value=S.hist[hi]||'';requestAnimationFrame(()=>{inp.setSelectionRange(inp.value.length,inp.value.length);draw()});return}
+ if((e.key==='Tab'||(e.key==='ArrowRight'&&inp.selectionStart===inp.value.length))&&ghostOf(inp.value)){e.preventDefault();inp.value+=ghostOf(inp.value);draw();return}
+ if(e.key.length===1)burst(.5)});
+['input','keyup','click','select','focus'].forEach(x=>inp.addEventListener(x,draw));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){e.preventDefault();run(b.dataset.c);inp.focus({preventScroll:true})}});
+$('home').addEventListener('click',goHome);
+addEventListener('keydown',e=>{if(document.activeElement!==inp&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!document.activeElement?.closest?.('button,a'))inp.focus({preventScroll:true})});
+
+/* ---------- fondo de puntos que reacciona ---------- */
+const cv=$('bg'),cx=cv.getContext('2d');let W=0,H=0,dpr=1,pts=[],mx=-999,my=-999;const waves=[];
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);pts=[];const g=W<600?24:30;for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g)pts.push([x,y]);if(reduce)frame()}
+addEventListener('resize',size);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+function origin(){const r=$('fld').getBoundingClientRect();const c=vis.querySelector('.cur')?.getBoundingClientRect();return c&&c.width?[c.left,c.top+c.height/2]:[r.left+40,r.bottom]}
+function burst(s){if(reduce)return;const [x,y]=origin();waves.push({x,y,r:0,s})}
+const accent=()=>getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#0F766E';
+let col=accent();setInterval(()=>col=accent(),1000);
+function frame(){cx.clearRect(0,0,W,H);cx.fillStyle=col;
+ for(const w of waves)w.r+=7*w.s;while(waves.length&&waves[0].r>Math.max(W,H)*1.2)waves.shift();
+ for(const [x,y] of pts){let dx=0,dy=0,a=.16,rad=1.3;
+  const px=x-mx,py=y-my,d=Math.hypot(px,py);if(d<140){const f=(1-d/140);dx+=px/d*f*14||0;dy+=py/d*f*14||0;a+=f*.5;rad+=f*1.6}
+  for(const w of waves){const dw=Math.hypot(x-w.x,y-w.y),band=Math.abs(dw-w.r);if(band<40){const f=(1-band/40)*w.s*Math.max(0,1-w.r/900);dx+=(x-w.x)/(dw||1)*f*8;dy+=(y-w.y)/(dw||1)*f*8;a+=f*.6;rad+=f*1.4}}
+  cx.globalAlpha=Math.min(.9,a);cx.beginPath();cx.arc(x+dx,y+dy,rad,0,6.283);cx.fill()}
+ cx.globalAlpha=1;if(!reduce)requestAnimationFrame(frame)}
+size();if(!reduce)requestAnimationFrame(frame);
+
+/* ---------- inicio ---------- */
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&typeof d==='object'){S.found=d.found||[];S.hist=d.hist||[]}hi=S.hist.length;drawProg();draw();
+ const h=location.hash.slice(1);if(ZONES[h])run(h==='sobre'?'sobre mi':h);inp.focus({preventScroll:true})};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
